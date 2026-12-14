@@ -1,0 +1,91 @@
+{
+  "honest_split_metrics": {
+    "overall": {
+      "precision": 0.912052,
+      "recall": 0.915033,
+      "f1": 0.91354,
+      "count": 612
+    },
+    "per_slice": {
+      "day_clear": {
+        "precision": 0.961957,
+        "recall": 0.983333,
+        "f1": 0.972527,
+        "count": 360
+      },
+      "day_occluded": {
+        "precision": 1.0,
+        "recall": 0.972222,
+        "f1": 0.985915,
+        "count": 72
+      },
+      "night_clear": {
+        "precision": 0.935484,
+        "recall": 0.966667,
+        "f1": 0.95082,
+        "count": 60
+      },
+      "night_rain": {
+        "precision": 0.684211,
+        "recall": 0.65,
+        "f1": 0.666667,
+        "count": 120
+      }
+    },
+    "macro_recall": 0.893056
+  },
+  "leaky_split_metrics": {
+    "overall": {
+      "precision": 0.936073,
+      "recall": 0.949074,
+      "f1": 0.942529,
+      "count": 432
+    },
+    "per_slice": {
+      "day_clear": {
+        "precision": 0.945578,
+        "recall": 0.965278,
+        "f1": 0.955326,
+        "count": 288
+      },
+      "day_occluded": {
+        "precision": 0.964286,
+        "recall": 0.964286,
+        "f1": 0.964286,
+        "count": 56
+      },
+      "night_clear": {
+        "precision": 0.913043,
+        "recall": 0.954545,
+        "f1": 0.933333,
+        "count": 44
+      },
+      "night_rain": {
+        "precision": 0.857143,
+        "recall": 0.818182,
+        "f1": 0.837209,
+        "count": 44
+      }
+    },
+    "macro_recall": 0.925573
+  },
+  "night_rain_optimism_gap": 0.168182,
+  "honest_leakage_check": {
+    "shared_scene_count": 0,
+    "leaked_val_frames": 0,
+    "leaked_val_ratio": 0.0,
+    "has_leakage": false
+  },
+  "leaky_leakage_check": {
+    "shared_scene_count": 216,
+    "leaked_val_frames": 432,
+    "leaked_val_ratio": 1.0,
+    "has_leakage": true
+  },
+  "group_scene_split_check": {
+    "shared_scene_count": 0,
+    "leaked_val_frames": 0,
+    "leaked_val_ratio": 0.0,
+    "has_leakage": false
+  }
+}
