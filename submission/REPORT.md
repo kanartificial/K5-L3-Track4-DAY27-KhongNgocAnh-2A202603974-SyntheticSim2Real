@@ -10,11 +10,11 @@
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
-| 1 | Khi chia tập ngẫu nhiên theo từng khung hình thay vì theo cảnh video (`scene_id`), Recall nhóm đêm mưa trên tập kiểm định sẽ thay đổi theo chiều nào và vì sao? | _(điền)_ |
-| 2 | Nếu trộn thẳng lô dữ liệu AI sinh (`gen_pool`) chưa qua kiểm chứng nhãn vào tập huấn luyện, chuyện gì xảy ra với Recall đêm mưa và ban ngày? | _(điền)_ |
-| 3 | Lặp lại (oversample) 24 khung đêm mưa thật lên 15 lần có mang lại lượng thông tin tương đương 360 mẫu mới độc lập không? | _(điền)_ |
-| 4 | Trong hai cách sửa dữ liệu 3D Simulator: thêm nhiễu thật rộng (rớt tín hiệu 78 %, nhiễu biên độ ±340 %) hay thêm nhiễu khớp thống kê của log đêm mưa thật chưa gán nhãn, cách nào cho kết quả tốt hơn trên dữ liệu thật? | _(điền)_ |
-| 5 | Khi tăng tỷ lệ dữ liệu tổng hợp sạch `α` lên rất cao (85 %), chỉ số nào sẽ cảnh báo hiện tượng quên nhóm cũ (catastrophic forgetting) trên tập kiểm định thật? | _(điền)_ |
+| 1 | Khi chia tập ngẫu nhiên theo từng khung hình thay vì theo cảnh video (`scene_id`), Recall nhóm đêm mưa trên tập kiểm định sẽ thay đổi theo chiều nào và vì sao? |  Dễ dẫn điến điểm cao giả. Các khung hình liên tiếp trong cùng một scene_id có bối cảnh, ánh sáng và vị trí vật thể gần như trùng khớp. Mô hình dễ dàng "học thuộc" các khung hình lân cận ở tập huấn luyện để đoán đúng trên tập kiểm định thay vì học khả năng tổng quát hóa sang cảnh đêm mưa mới.|
+| 2 | Nếu trộn thẳng lô dữ liệu AI sinh (`gen_pool`) chưa qua kiểm chứng nhãn vào tập huấn luyện, chuyện gì xảy ra với Recall đêm mưa và ban ngày? | Recall đêm mưa giảm hoặc không cải thiện, đồng thời Recall ban ngày cũng suy giảm. Dữ liệu AI sinh chưa kiểm chứng thường mang nhãn nhiễu và có khoảng cách miền với ảnh thật. Tín hiệu nhãn sai làm lệch hướng cập nhật trọng số, khiến mô hình vừa không học đúng đặc trưng đêm mưa thật, vừa phá vỡ ranh giới quyết định vốn ổn định của nhóm ban ngày.|
+| 3 | Lặp lại (oversample) 24 khung đêm mưa thật lên 15 lần có mang lại lượng thông tin tương đương 360 mẫu mới độc lập không? | Không. Nhân bản nguyên mẫu không tạo thêm thông tin hay sự đa dạng mới|
+| 4 | Trong hai cách sửa dữ liệu 3D Simulator: thêm nhiễu thật rộng (rớt tín hiệu 78 %, nhiễu biên độ ±340 %) hay thêm nhiễu khớp thống kê của log đêm mưa thật chưa gán nhãn, cách nào cho kết quả tốt hơn trên dữ liệu thật? | Thêm nhiễu khớp thống kê của log đêm mưa thật chưa gán nhãn cho kết quả tốt hơn. |
+| 5 | Khi tăng tỷ lệ dữ liệu tổng hợp sạch `α` lên rất cao (85 %), chỉ số nào sẽ cảnh báo hiện tượng quên nhóm cũ (catastrophic forgetting) trên tập kiểm định thật? | Sự sụt giảm (regression) của Recall (và Precision/mAP) trên các nhóm dữ liệu thật ban đầu, đặc biệt là recall nhóm ban ngày|
 
 ## 2. Kiểm toán ban đầu và rò rỉ cảnh (CP1)
 
